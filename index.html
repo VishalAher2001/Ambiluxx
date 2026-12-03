@@ -10,13 +10,19 @@
       content="Architectural lighting solutions by Ambient Works. Explore Commercial, Decorative, Geometrical, Acoustic, and Outdoor lighting systems."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="AMBILUX — Customised Architectural Lighting Solutions" />
+    <meta
+      property="og:title"
+      content="AMBILUX — Customised Architectural Lighting Solutions"
+    />
     <meta
       property="og:description"
       content="Customised lighting to match your design vision — Architectural lighting solutions crafted alongside architects and interior spaces from concept to completion."
     />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="AMBILUX — Customised Architectural Lighting Solutions" />
+    <meta
+      name="twitter:title"
+      content="AMBILUX — Customised Architectural Lighting Solutions"
+    />
     <meta
       name="twitter:description"
       content="Architectural lighting solutions by Ambient Works in Mumbai, India."
@@ -28,8 +34,23 @@
       rel="stylesheet"
     />
   </head>
-  <body class="bg-[#FBF8F3] text-[#1F1B17] antialiased selection:bg-[#B8653F]/20 selection:text-[#1F1B17]">
+  <body
+    class="bg-[#FBF8F3] text-[#1F1B17] antialiased selection:bg-[#B8653F]/20 selection:text-[#1F1B17]"
+  >
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+
+    // Contact Form Added
+
+    <form name="contact" method="POST" data-netlify="true" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+
+      <input type="text" name="fullName" />
+      <input type="text" name="companyName" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="text" name="subject" />
+      <textarea name="message"></textarea>
+    </form>
   </body>
 </html>
