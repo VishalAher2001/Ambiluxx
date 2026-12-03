@@ -1,6 +1,6 @@
-import React, { useEffect, useState } from 'react';
-import { AlertCircle, CheckCircle2 } from 'lucide-react';
-import { SlidingCurtainButton } from './MotionPrimitives';
+import React, { useEffect, useState } from "react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
+import { SlidingCurtainButton } from "./MotionPrimitives";
 
 interface EnquiryState {
   fullName: string;
@@ -12,29 +12,25 @@ interface EnquiryState {
 }
 
 const initialState: EnquiryState = {
-  fullName: '',
-  companyName: '',
-  email: '',
-  phone: '',
-  subject: '',
-  message: '',
+  fullName: "",
+  companyName: "",
+  email: "",
+  phone: "",
+  subject: "",
+  message: "",
 };
 
 const quickTopics = [
-  'Customized Lighting',
-  'Light Planning',
-  'Acoustic Luminaires',
-  'Casambi Control',
-  'Luminaire Catalogue',
+  "Customized Lighting",
+  "Light Planning",
+  "Acoustic Luminaires",
+  "Casambi Control",
+  "Luminaire Catalogue",
 ];
-
-const EMAILJS_SERVICE = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-const EMAILJS_TEMPLATE = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-const EMAILJS_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
 export function EnquiryForm({
   compact = false,
-  defaultSubject = '',
+  defaultSubject = "",
 }: {
   compact?: boolean;
   defaultSubject?: string;
@@ -46,7 +42,10 @@ export function EnquiryForm({
   const [errors, setErrors] = useState<Partial<EnquiryState>>({});
   const [submitting, setSubmitting] = useState(false);
   const [serverError, setServerError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<{ referenceId: string; message: string } | null>(null);
+  const [success, setSuccess] = useState<{
+    referenceId: string;
+    message: string;
+  } | null>(null);
 
   useEffect(() => {
     if (defaultSubject) {
@@ -56,65 +55,69 @@ export function EnquiryForm({
 
   const validate = (data: EnquiryState) => {
     const e: Partial<EnquiryState> = {};
-    if (data.fullName.trim().length < 2) e.fullName = 'Full name is required.';
+    if (data.fullName.trim().length < 2) e.fullName = "Full name is required.";
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
-      e.email = 'Please provide a valid email address.';
+      e.email = "Please provide a valid email address.";
     }
-    if (data.subject.trim().length < 2) e.subject = 'Please enter a subject.';
+    if (data.subject.trim().length < 2) e.subject = "Please enter a subject.";
     if (data.message.trim().length < 10) {
-      e.message = 'Please enter at least 10 characters describing your enquiry.';
+      e.message =
+        "Please enter at least 10 characters describing your enquiry.";
     }
     return e;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+
+    if (submitting) return;
+
     setServerError(null);
     setSuccess(null);
 
     const v = validate(form);
+
     if (Object.keys(v).length > 0) {
       setErrors(v);
       return;
     }
 
-    if (!EMAILJS_SERVICE || !EMAILJS_TEMPLATE || !EMAILJS_KEY) {
-      setServerError(
-        'The enquiry form is not configured yet. Please email sales@ambilux.in directly.',
-      );
-      return;
-    }
-
     setErrors({});
     setSubmitting(true);
+
     try {
-      const resp = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          lib_version: '5.0.3',
-          user_id: EMAILJS_KEY,
-          service_id: EMAILJS_SERVICE,
-          template_id: EMAILJS_TEMPLATE,
-          template_params: {
-            full_name: form.fullName,
-            company_name: form.companyName,
-            email_address: form.email,
-            phone_number: form.phone,
-            subject: form.subject,
-            message: form.message,
-          },
-        }),
+      const resp = await fetch("/", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/x-www-form-urlencoded",
+        },
+        body: new URLSearchParams({
+          "form-name": "contact",
+          fullName: form.fullName,
+          companyName: form.companyName,
+          email: form.email,
+          phone: form.phone,
+          subject: form.subject,
+          message: form.message,
+        }).toString(),
       });
-      if (!resp.ok) throw new Error(await resp.text());
+
+      if (!resp.ok) {
+        throw new Error(await resp.text());
+      }
+
       setSuccess({
         referenceId: `AMB-${Date.now().toString().slice(-6)}`,
-        message: 'Thank you! Your enquiry has been successfully sent. Our team will contact you soon.',
+        message:
+          "Thank you! Your enquiry has been successfully sent. Our team will contact you soon.",
       });
+
       setForm(initialState);
-    } catch {
+    } catch (error) {
+      console.error("Netlify form error:", error);
+
       setServerError(
-        'Unable to send your enquiry right now. Please try again or email sales@ambilux.in directly.',
+        "Unable to send your enquiry right now. Please try again or email sales@ambilux.in directly.",
       );
     } finally {
       setSubmitting(false);
@@ -122,7 +125,7 @@ export function EnquiryForm({
   };
 
   const inputCls =
-    'w-full rounded-[3px] border border-[#1F1B17]/15 bg-[#FFFDF9] px-4 py-3 text-[15px] text-[#1F1B17] placeholder:text-[#1F1B17]/35 transition-colors duration-300 focus:border-[#B8653F] focus:outline-none';
+    "w-full rounded-[3px] border border-[#1F1B17]/15 bg-[#FFFDF9] px-4 py-3 text-[15px] text-[#1F1B17] placeholder:text-[#1F1B17]/35 transition-colors duration-300 focus:border-[#B8653F] focus:outline-none";
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -131,7 +134,10 @@ export function EnquiryForm({
           role="status"
           className="flex items-start gap-3 rounded-[4px] border border-[#1F1B17]/20 bg-[#FBF8F3] p-5 text-sm text-[#1F1B17]"
         >
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[#B8653F]" aria-hidden="true" />
+          <CheckCircle2
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#B8653F]"
+            aria-hidden="true"
+          />
           <div className="space-y-1">
             <p className="font-archivo font-semibold text-[#1F1B17]">
               Enquiry received ({success.referenceId})
@@ -146,7 +152,10 @@ export function EnquiryForm({
           role="alert"
           className="flex items-start gap-3 rounded-[4px] border border-[#B8653F] bg-[#B8653F]/10 p-4 text-sm text-[#1F1B17]"
         >
-          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-[#B8653F]" aria-hidden="true" />
+          <AlertCircle
+            className="mt-0.5 h-5 w-5 shrink-0 text-[#B8653F]"
+            aria-hidden="true"
+          />
           <p>{serverError}</p>
         </div>
       )}
@@ -165,8 +174,8 @@ export function EnquiryForm({
                 onClick={() => setForm((prev) => ({ ...prev, subject: topic }))}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-all duration-300 ${
                   active
-                    ? 'bg-[#B8653F] text-[#F7F2EB]'
-                    : 'bg-[#EFE9DF] text-[#1F1B17]/75 hover:bg-[#E6DED3]'
+                    ? "bg-[#B8653F] text-[#F7F2EB]"
+                    : "bg-[#EFE9DF] text-[#1F1B17]/75 hover:bg-[#E6DED3]"
                 }`}
               >
                 {topic}
@@ -193,7 +202,11 @@ export function EnquiryForm({
             placeholder="Your full name"
             className={inputCls}
           />
-          {errors.fullName && <p className="text-xs font-medium text-[#B8653F]">{errors.fullName}</p>}
+          {errors.fullName && (
+            <p className="text-xs font-medium text-[#B8653F]">
+              {errors.fullName}
+            </p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -207,7 +220,9 @@ export function EnquiryForm({
             id="companyName"
             type="text"
             value={form.companyName}
-            onChange={(ev) => setForm({ ...form, companyName: ev.target.value })}
+            onChange={(ev) =>
+              setForm({ ...form, companyName: ev.target.value })
+            }
             placeholder="Architecture practice or organization"
             className={inputCls}
           />
@@ -231,7 +246,9 @@ export function EnquiryForm({
             placeholder="name@company.com"
             className={inputCls}
           />
-          {errors.email && <p className="text-xs font-medium text-[#B8653F]">{errors.email}</p>}
+          {errors.email && (
+            <p className="text-xs font-medium text-[#B8653F]">{errors.email}</p>
+          )}
         </div>
 
         <div className="space-y-2">
@@ -268,7 +285,9 @@ export function EnquiryForm({
           placeholder="Customized fixture enquiry, light planning, or sample request"
           className={inputCls}
         />
-        {errors.subject && <p className="text-xs font-medium text-[#B8653F]">{errors.subject}</p>}
+        {errors.subject && (
+          <p className="text-xs font-medium text-[#B8653F]">{errors.subject}</p>
+        )}
       </div>
 
       <div className="space-y-2">
@@ -287,14 +306,16 @@ export function EnquiryForm({
           placeholder="Tell us about your architectural space, product series interest, or timeline..."
           className={inputCls}
         />
-        {errors.message && <p className="text-xs font-medium text-[#B8653F]">{errors.message}</p>}
+        {errors.message && (
+          <p className="text-xs font-medium text-[#B8653F]">{errors.message}</p>
+        )}
       </div>
 
       <div className="pt-2">
         <SlidingCurtainButton
           type="submit"
           disabled={submitting}
-          label={submitting ? 'Sending enquiry...' : 'Send Enquiry'}
+          label={submitting ? "Sending enquiry..." : "Send Enquiry"}
           tone="ink"
         />
       </div>
