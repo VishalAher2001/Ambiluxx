@@ -1,0 +1,6 @@
+{
+  "name": "Be-Ssmart – THE BESS COMPONENT HUB",
+  "description": "Be-Ssmart is India's dedicated marketplace for industrial Battery Energy Storage System (BESS) components.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,57 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --linnea-cream: #fbf8f3;
+    --linnea-sand: #efe8de;
+    --linnea-warm: #efe9df;
+    --linnea-linen: #f3eee6;
+    --linnea-paper: #f7f2eb;
+    --linnea-ivory: #fffdf9;
+    --linnea-stone: #e6ded3;
+    --linnea-ink: #1f1b17;
+    --linnea-accent: #b8653f;
+    --ease-linnea-out: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-linnea-wipe: cubic-bezier(0.76, 0, 0.24, 1);
+  }
+
+  html {
+    font-family: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background-color: #fbf8f3;
+    color: #1f1b17;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #fbf8f3;
+    color: #1f1b17;
+    overflow-x: clip;
+  }
+
+  button,
+  [role='button'],
+  a {
+    cursor: pointer;
+  }
+}
+
+.font-archivo {
+  font-family: 'Archivo', sans-serif;
+}
+
+.font-inter-tight {
+  font-family: 'Inter Tight', sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
